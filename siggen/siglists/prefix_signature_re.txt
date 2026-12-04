@@ -43,6 +43,7 @@ CxxThrowException
 __delayLoadHelper2
 dlmalloc
 dvm
+ElementAt
 EtwEventEnabled
 extent_
 enum\$<T>::unwrap
@@ -102,10 +103,14 @@ memset
 MessageLoop::PostTask_Helper
 MessageLoop::PostTask
 moz_malloc_size_of
+mozilla::Array<T>
+mozilla::BitSet<T>
 mozilla::CheckedInt
 mozilla::CrashOnDanglingCheckedUnsafePtr::NotifyCheckFailure
 mozilla::detail::InvalidArrayIndex_CRASH
+mozilla::detail::nsTStringLengthStorage<T>
 mozilla::detail::nsTStringRepr<T>::
+mozilla::EnumeratedArray<T>
 mozilla::Variant<T>::
 mozilla::dom::AutoJSAPI::Init
 mozilla::dom::Promise::
@@ -197,6 +202,7 @@ RpcRaiseException
 realloc
 recv
 ReleaseData
+rlbox::detail::dynamic_check
 _RTC_Terminate
 Rtl
 _Rtl
@@ -237,6 +243,11 @@ strncpy
 strstr
 syscall
 SysFreeString
+# wgpu_core hal resource from wgpu-core-remote id
+<T>::.*_as_hal::<T>
+<T>::resolve_.*_id
+# wgpu-core-remote Storage access
+<T>::get
 TlsGetValue
 TppRaiseInvalidParameter
 __ulock_wait
@@ -258,8 +269,7 @@ WSASend
 zzz_AsmCodeRange_
 .*DebugAbort
 mozilla::ipc::MessageChannel::~MessageChannel
-mozilla::MakeUnique<.*>
-mozilla::UniquePtr<T>::reset
+mozilla::MakeUnique
 
 # Always continue for .dll files
 .*\.dll

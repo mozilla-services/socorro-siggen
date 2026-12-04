@@ -381,11 +381,26 @@ class TestCSignatureTool:
             # Normalize anonymous namespace
             ("`anonymous namespace'::foo", "23", "(anonymous namespace)::foo"),
             ("(anonymous namespace)::foo", "23", "(anonymous namespace)::foo"),
+            (
+                "mozilla::SpinEventLoopUntil(nsTSubstring<T> const&, (anonymous namespace)::ParentImpl::ShutdownBackgroundThread::<T>&&, nsIThread*)",
+                "23",
+                "mozilla::SpinEventLoopUntil",
+            ),
             # Normalize lambda numbers
             (
                 "ShutdownWorkThreads::$_52::__invoke",
                 "23",
                 "ShutdownWorkThreads::$::__invoke",
+            ),
+            (
+                "js::jit::CodePosition::operator<(js::jit::CodePosition) const",
+                "23",
+                "js::jit::CodePosition::operator<",
+            ),
+            (
+                "js::jit::CodePosition::operator<=>(js::jit::CodePosition const&) const",
+                "23",
+                "js::jit::CodePosition::operator<=>",
             ),
         ],
     )
@@ -393,6 +408,13 @@ class TestCSignatureTool:
         """Test normalization for cpp functions"""
         s = self.setup_config_c_sig_tool()
         assert s.normalize_cpp_function(function, line) == expected
+
+    def test_normalize_cpp_function_keeps_arguments_when_disabled(self):
+        tool = self.setup_config_c_sig_tool()
+        tool.collapse_arguments = False
+
+        function = "Example::Run(int)"
+        assert tool.normalize_cpp_function(function, "23") == function
 
     @pytest.mark.parametrize(
         "function, line, expected",
