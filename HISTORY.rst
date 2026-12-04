@@ -2,6 +2,36 @@
 History
 =======
 
+3.0.20261204 (December 4th, 2026)
+=================================
+
+Big changes:
+
+* Sync signature generation with Socorro commit ``187aa3d84298``. (#169)
+* Remove ``siggen.utils.collapse()``; use ``collapse_types()``,
+  ``collapse_arguments()`` or ``replace_enclosed_slices()`` instead.
+
+Bug fixes:
+
+* Bug 2080721 - Add some ``smallvec`` signatures to the irrelevant signature list. (#7287)
+* Improve signatures for wgpu storage lookup failures. (#7268)
+* Bug 2067150 - Add ``JS::Heap<T>`` to the irrelevant signature list. (#7254)
+* Bug 2065312 - Add ``ConditionVariableImpl::wait`` to the signature sentinels list. (#7252)
+* bug-2010995: added collapse exception for ``operator``. (#7246)
+* bug-2046410: added the `` in `` exception to ``collapse_types``. (#7214)
+* Bug 2045745 - Add ``rlbox::detail::dynamic_check`` to the prefix list. (#7212)
+* bug-2031036: Failure to remove arguments in signature with ``(anonymous namespace)``. (#7186)
+* Bug 2011768 - Update ``irrelevant_signature_re.txt`` for webrtc crashstacks. (#7140)
+* Bug 2008308 - Ignore ``core::result::unwrap_failed``. (#7115)
+* Bug 2009153 - Improve crash signatures for WER exceptions. (#7122)
+* Bug 1998112 - Better triage for chromium sandbox ``CHECK`` failures. (#7077)
+* Bug 1996652 - Add more arrayish things to the prefix list. (#7078)
+* Bug 1986656 - Skip over ``MakeUnique()`` in signature generation even when it doesn't have a specific type. (#7062)
+* Bug 1978948 - Have signature generation ignore ``wgpu_hal`` error utils. (#7044)
+* Bug 1978426 - Add ``std::unique_ptr`` to the irrelevant signature list. (#7043)
+* Bug 1939976 - Ignore the ``core::option::unwrap_failed`` function when generating crash signatures. (#6854)
+
+
 2.2.20241029 (October 29th, 2024)
 =================================
 

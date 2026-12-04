@@ -2,7 +2,7 @@
 name = "siggen"
 description = "Socorro signature generation extracted as a Python library"
 # x.y.YYYYMMDD or x.y.YYYYMMDD.dev0 -- calver
-version = "2.2.20241029"
+version = "3.0.20261204"
 readme = "README.rst"
 keywords = ["socorro"]
 authors = [{name = "Will Kahn-Greene"}]
